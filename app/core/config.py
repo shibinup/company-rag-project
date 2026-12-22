@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     LLM_TEMPERATURE: float = 0.0
 
     # Retrieval
-    RETRIEVAL_TOP_K: int = 4
+    RERANKING_MODEL: str = "BAAI/bge-reranker-v2-m3"
 
     # Security
     #SECRET_KEY: str = Field(min_length=32)
