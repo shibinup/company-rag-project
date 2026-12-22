@@ -6,6 +6,7 @@ from app.services.query_rewriter import QueryRewriter
 from app.core.dependencies import (
     get_query_rewriter,
     get_embedding_service,
+    get_retrieval_service
 )
 from app.services.embedding_services import EmbeddingService
 from starlette.concurrency import run_in_threadpool
@@ -17,7 +18,7 @@ router = APIRouter()
 async def retrieve( request: RetrievalRequest,
     query_rewriter: QueryRewriter = Depends(get_query_rewriter),
     embedding_service: EmbeddingService = Depends(get_embedding_service),
-    # retrieval_service: RetrievalService = Depends(get_retrieval_service)
+    retrieval_service: RetrievalService = Depends(get_retrieval_service)
     ):  
     try:
         print("api started to receive original query")
@@ -44,11 +45,26 @@ async def retrieve( request: RetrievalRequest,
 
 
         print("rewrited query is ",rewritten_query)
+
     except Exception:
         logger.exception("Query embedding failed")
         raise HTTPException(
             status_code=500,
             detail="Failed to generate query embedding"
         )
+    print("retrival chunks started ")
+    try:
+        results = await asyncio.to_thread(
+        retrieval_service.retrieve,
+        query_vector=query_vector,
+        top_k=request.top_k
+)
 
+        print(results[0:3])
 
+    except Exception:
+        logger.exception("Qdrant retrieval failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Document retrieval failed"
+        )

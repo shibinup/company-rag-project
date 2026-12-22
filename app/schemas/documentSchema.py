@@ -4,7 +4,7 @@ from sqlalchemy.orm import declarative_base
 Base = declarative_base()
 
 class DocumentRecord(Base):
-    __tablename__ = "rag_documents"
+    __tablename__ = "documents"
 
     id = Column(Integer, primary_key=True, index=True)
     document_name = Column(String, nullable=False)
