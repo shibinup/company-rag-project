@@ -15,7 +15,8 @@ class DocumentReranker:
         documents: list,
         top_n: int = 3
     ):
-
+        if not documents:
+            return []
         pairs = [
             [query, doc["text"]]
             for doc in documents

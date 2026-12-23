@@ -38,7 +38,7 @@ class Settings(BaseSettings):
 
     # LLM
     GEMINI_API_KEY : str
-    LLM_MODEL: str = "gemini-3.8-flash"
+    LLM_MODEL: str = "gemini-2.5-flash"
     LLM_TEMPERATURE: float = 0.0
 
     # Retrieval

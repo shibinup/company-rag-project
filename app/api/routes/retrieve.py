@@ -61,13 +61,14 @@ async def retrieve( request: RetrievalRequest,
             detail="Failed to generate query embedding"
         )
     print("retrival chunks started ")
+    department = request.department
     try:
         results = await asyncio.to_thread(
         retrieval_service.retrieve,
         query_vector=query_vector,
-        top_k=request.top_k
-)
-
+        top_k=request.top_k,
+        department=department
+    )
         print(results[0:3])
 
     except Exception:
